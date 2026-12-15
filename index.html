@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceDesk | İdarəetmə Paneli</title>
+    <meta name="description" content="ServiceDesk — Onlayn Müraciət və Dəstək Sistemi (Canlı Demo)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #101828;
+            --text: #344054;
+            --muted: #667085;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --border: #eaecf0;
+            --green: #16a34a;
+            --orange: #ea580c;
+            --purple: #7c3aed;
+            --red: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+            background: var(--background);
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 48px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 800;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .menu-label {
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.22s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .help-card {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 22px;
+        }
+
+        .help-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .help-card h3 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .help-card p {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .help-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .help-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar-footer {
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 12px 8px;
+            border-top: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .reset-demo-btn {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .reset-demo-btn:hover {
+            color: white;
+            border-color: #64748b;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .online-dot,
+        .live-indicator span {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            width: calc(100% - 255px);
+            margin-left: 255px;
+            padding: 32px 38px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 12px;
+        }
+
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .profile-info span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        /* GRADIENT & SOFT BUTTONS */
+        .btn-gradient-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 700;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gradient-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(37, 99, 235, 0.38);
+            filter: brightness(1.05);
+        }
+
+        .btn-gradient-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-full {
+            flex: 1;
+            padding: 13px 18px;
+            font-size: 13px;
+        }
+
+        .btn-soft-gray {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 13px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-soft-gray:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* ALERT */
+        .alert {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 11px;
+            margin-bottom: 22px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .alert.visible {
+            display: flex;
+        }
+
+        .alert-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .alert.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert.success .alert-badge {
+            background: #10b981;
+            color: white;
+        }
+
+        .alert.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .alert.error .alert-badge {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* SECTION HEADINGS */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2,
+        .panel-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .section-heading p,
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .live-indicator {
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            background: #dcfce7;
+            padding: 8px 13px;
+            border-radius: 20px;
+        }
+
+        /* CLICKABLE COLORFUL STAT CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            text-align: left;
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(16, 24, 40, 0.08);
+        }
+
+        .stat-card.card-blue:hover,
+        .stat-card.card-blue.active-filter {
+            border-color: #3b82f6;
+            background: linear-gradient(145deg, #ffffff, #eff6ff);
+        }
+
+        .stat-card.card-orange:hover,
+        .stat-card.card-orange.active-filter {
+            border-color: #f97316;
+            background: linear-gradient(145deg, #ffffff, #fff7ed);
+        }
+
+        .stat-card.card-purple:hover,
+        .stat-card.card-purple.active-filter {
+            border-color: #8b5cf6;
+            background: linear-gradient(145deg, #ffffff, #f5f3ff);
+        }
+
+        .stat-card.card-green:hover,
+        .stat-card.card-green.active-filter {
+            border-color: #22c55e;
+            background: linear-gradient(145deg, #ffffff, #f0fdf4);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .stat-icon.blue { color: #2563eb; background: #dbeafe; }
+        .stat-icon.orange { color: #ea580c; background: #ffedd5; }
+        .stat-icon.purple { color: #7c3aed; background: #ede9fe; }
+        .stat-icon.green { color: #16a34a; background: #dcfce7; }
+
+        .stat-caption {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* CONTENT GRID & FORM */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(16, 24, 40, 0.02);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .heading-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .request-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #344054;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1.5px solid #d0d5dd;
+            background: #f8fafc;
+            border-radius: 9px;
+            padding: 12px 13px;
+            outline: none;
+            font-size: 13px;
+            color: var(--dark);
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* QUICK SUBJECT TAG BUTTONS */
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag-btn {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .tag-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.95);
+        }
+
+        .tag-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .tag-purple { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+        .tag-orange { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+        .tag-green { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        /* INFORMATION PANEL */
+        .info-panel {
+            background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 50%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-illustration {
+            display: flex;
+            justify-content: center;
+            padding: 12px 0 24px;
+        }
+
+        .illustration-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 14px rgba(219, 234, 254, 0.55);
+        }
+
+        .illustration-circle span {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-8deg);
+        }
+
+        .info-panel h2 {
+            text-align: center;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .info-panel > p {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            max-width: 285px;
+            margin: 0 auto;
+        }
+
+        .info-divider {
+            height: 1px;
+            background: #dbeafe;
+            margin: 22px 0;
+        }
+
+        .info-feature {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 8px 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #344054;
+        }
+
+        .info-feature span {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .feat-blue { background: #dbeafe; color: #1d4ed8; }
+        .feat-purple { background: #ede9fe; color: #6d28d9; }
+        .feat-green { background: #dcfce7; color: #15803d; }
+
+        /* REQUESTS TABLE & FILTER PILLS */
+        .requests-panel {
+            padding: 24px 0 0;
+            overflow: hidden;
+        }
+
+        .requests-heading {
+            padding: 0 24px;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .table-tools {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-pills {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            gap: 4px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            color: var(--dark);
+        }
+
+        .pill-btn.active {
+            background: #1e293b;
+            color: white;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+        }
+
+        .pill-orange.active { background: #ea580c; color: white; }
+        .pill-blue.active { background: #2563eb; color: white; }
+        .pill-green.active { background: #16a34a; color: white; }
+
+        .table-tools input {
+            border: 1.5px solid #d0d5dd;
+            border-radius: 9px;
+            padding: 8px 12px;
+            outline: none;
+            background: white;
+            color: #344054;
+            font-size: 12px;
+            width: 190px;
+        }
+
+        .table-tools input:focus {
+            border-color: var(--primary);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 14px 18px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 18px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 12px;
+            color: #344054;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 145px;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            color: #1d4ed8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .user-cell strong {
+            display: block;
+            font-size: 12px;
+            color: var(--dark);
+        }
+
+        .time-text {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .subject-text {
+            display: block;
+            color: #0f172a;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .description-text {
+            display: block;
+            max-width: 240px;
+            color: #64748b;
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* STATUS BADGES */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-badge.new {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .status-badge.progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-badge.completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* 1-CLICK COLORFUL STATUS BUTTONS */
+        .status-btn-group {
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+
+        .st-btn {
+            border: 1.5px solid transparent;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .st-new {
+            background: #fff7ed;
+            color: #c2410c;
+            border-color: #fed7aa;
+        }
+        .st-new:hover, .st-new.active {
+            background: #ea580c;
+            color: white;
+            border-color: #ea580c;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .st-progress {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+        .st-progress:hover, .st-progress.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .st-done {
+            background: #f0fdf4;
+            color: #15803d;
+            border-color: #bbf7d0;
+        }
+        .st-done:hover, .st-done.active {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
+        }
+
+        /* ROW ACTION BUTTONS (VIEW & DELETE) */
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-view {
+            background: #f5f3ff;
+            color: #6d28d9;
+        }
+
+        .btn-view:hover {
+            background: #7c3aed;
+            color: white;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 7px 10px;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: white;
+            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+        }
+
+        /* EMPTY STATE & FOOTER */
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .empty-icon {
+            font-size: 32px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .empty-state strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .table-footer {
+            border-top: 1px solid var(--border);
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .table-footer strong {
+            color: #0f172a;
+        }
+
+        .main-footer {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 25px 0 5px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        .modal-close:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .modal-box h3 {
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .modal-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .modal-body {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 18px;
+            white-space: pre-wrap;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .main-content {
+                padding: 28px 22px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 70px;
+                min-width: 70px;
+                padding: 20px 10px;
+            }
+            .brand > div:last-child,
+            .menu-label,
+            .help-card,
+            .sidebar-footer,
+            .nav-badge {
+                display: none;
+            }
+            .nav-link {
+                font-size: 0;
+                justify-content: center;
+                padding: 12px;
+            }
+            .nav-icon {
+                font-size: 20px;
+            }
+            .main-content {
+                width: calc(100% - 70px);
+                margin-left: 70px;
+                padding: 22px 15px;
+            }
+            .topbar-actions .btn-gradient-primary {
+                display: none;
+            }
+            .profile-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SOL MENYU -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>ServiceDesk</h2>
+                <span>Support Management</span>
+            </div>
+        </div>
+
+        <div class="menu-label">ƏSAS MENYU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                İdarəetmə paneli
+            </a>
+
+            <a href="#create-request" class="nav-link">
+                <span class="nav-icon">＋</span>
+                Yeni müraciət
+            </a>
+
+            <a href="#requests" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Müraciətlər
+                <span class="nav-badge" id="sidebarTotalBadge">0</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <h3>Dəstəyə ehtiyacınız var?</h3>
+                <p>Texniki problemlərinizi bizə bildirin.</p>
+                <a href="#create-request" class="help-btn">Müraciət yarat →</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div>
+                    <span class="online-dot"></span>
+                    Sistem aktivdir
+                </div>
+                <button type="button" class="reset-demo-btn" id="resetDemoBtn" title="Nümunə müraciətləri bərpa et">Sıfırla</button>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ƏSAS MƏZMUN -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">İdarəetmə / Ümumi baxış</span>
+                <h1>İdarəetmə paneli</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="#create-request" class="btn-gradient-primary">
+                    <span>＋</span> Yeni müraciət
+                </a>
+
+                <div class="profile">
+                    <div class="profile-avatar">SD</div>
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>İdarəçi hesabı</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- XƏBƏRDARLIQ -->
+        <div class="alert success" id="alertBox" role="status" aria-live="polite">
+            <span class="alert-badge" id="alertBadge">✓</span>
+            <span id="alertText"></span>
+        </div>
+
+        <!-- STATİSTİKA -->
+        <section class="stats-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Ümumi statistika</h2>
+                    <p>Filtrləmək üçün istənilən rəngli karta klikləyin.</p>
+                </div>
+
+                <span class="live-indicator">
+                    <span></span>
+                    Canlı məlumat
+                </span>
+            </div>
+
+            <div class="stats-grid">
+
+                <button type="button" class="stat-card card-blue active-filter" data-filter="all">
+                    <div class="stat-top">
+                        <span class="stat-icon blue">▤</span>
+                        <span class="stat-caption">Bütün müraciətlər</span>
+                    </div>
+                    <h3 id="statTotal">0</h3>
+                    <p>Hamısını göstər →</p>
+                </button>
+
+                <button type="button" class="stat-card card-orange" data-filter="Yeni">
+                    <div class="stat-top">
+                        <span class="stat-icon orange">◷</span>
+                        <span class="stat-caption">Yeni müraciətlər</span>
+                    </div>
+                    <h3 id="statNew">0</h3>
+                    <p>Yeni olanları süz →</p>
+                </button>
+
+                <button type="button" class="stat-card card-purple" data-filter="İcradadır">
+                    <div class="stat-top">
+                        <span class="stat-icon purple">↻</span>
+                        <span class="stat-caption">İcradadır</span>
+                    </div>
+                    <h3 id="statProgress">0</h3>
+                    <p>İcrada olanları süz →</p>
+                </button>
+
+                <button type="button" class="stat-card card-green" data-filter="Tamamlandı">
+                    <div class="stat-top">
+                        <span class="stat-icon green">✓</span>
+                        <span class="stat-caption">Tamamlanmış</span>
+                    </div>
+                    <h3 id="statCompleted">0</h3>
+                    <p>Bitmişləri süz →</p>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- YENİ MÜRACİƏT FORMASI -->
+        <section class="content-grid" id="create-request">
+
+            <div class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Yeni müraciət yarat</h2>
+                        <p>Texniki dəstək üçün məlumatları daxil edin.</p>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form id="requestForm" class="request-form">
+
+                    <div class="form-group">
+                        <label for="name">Ad və soyad</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Məsələn: Cəbrayıl Məmmədov"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Müraciətin mövzusu</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Müraciətin başlığını daxil edin"
+                            maxlength="150"
+                            required
+                        >
+
+                        <div class="quick-tags">
+                            <button type="button" class="tag-btn tag-blue" data-subject="İnternet və şəbəkə problemi">🌐 Şəbəkə</button>
+                            <button type="button" class="tag-btn tag-purple" data-subject="Proqram təminatı xətası">💻 Proqram</button>
+                            <button type="button" class="tag-btn tag-orange" data-subject="Hesab və giriş problemi">🔑 Giriş</button>
+                            <button type="button" class="tag-btn tag-green" data-subject="Avadanlıq və printer dəstəyi">🖨️ Avadanlıq</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Müraciətin təsviri</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Problemi ətraflı təsvir edin..."
+                            maxlength="2000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-gradient-primary btn-full">
+                            <span>＋</span>
+                            Müraciəti göndər
+                        </button>
+                        <button type="reset" class="btn-soft-gray">
+                            Təmizlə
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- SAĞ TƏRƏFDƏ MƏLUMAT -->
+            <div class="panel info-panel">
+                <div class="info-illustration">
+                    <div class="illustration-circle">
+                        <span>✓</span>
+                    </div>
+                </div>
+
+                <h2>Biz sizə kömək etməyə hazırıq!</h2>
+                <p>
+                    Texniki problemlərinizi və xidmətlə bağlı
+                    müraciətlərinizi sistem vasitəsilə göndərin.
+                </p>
+
+                <div class="info-divider"></div>
+
+                <div class="info-feature">
+                    <span class="feat-blue">⚡</span>
+                    Tək kliklə sürətli status dəyişimi
+                </div>
+
+                <div class="info-feature">
+                    <span class="feat-purple">🎯</span>
+                    Rəngli kateqoriya və filtr düymələri
+                </div>
+
+                <div class="info-feature">
+                    <span class="feat-green">✓</span>
+                    Mərkəzləşdirilmiş canlı idarəetmə
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MÜRACİƏTLƏR CƏDVƏLİ -->
+        <section class="panel requests-panel" id="requests">
+
+            <div class="panel-heading requests-heading">
+                <div>
+                    <h2>Son müraciətlər</h2>
+                    <p>Statusu dəyişmək üçün aşağıdakı rəngli düymələrə klikləyin.</p>
+                </div>
+
+                <div class="table-tools">
+                    <div class="filter-pills">
+                        <button type="button" class="pill-btn active" data-filter="all">Hamısı</button>
+                        <button type="button" class="pill-btn pill-orange" data-filter="Yeni">Yeni</button>
+                        <button type="button" class="pill-btn pill-blue" data-filter="İcradadır">İcradadır</button>
+                        <button type="button" class="pill-btn pill-green" data-filter="Tamamlandı">Tamamlandı</button>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 Axtar..."
+                    >
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="requestsTable">
+                    <thead>
+                        <tr>
+                            <th>İSTİFADƏÇİ</th>
+                            <th>MÖVZU VƏ TƏSVİR</th>
+                            <th>CARİ STATUS</th>
+                            <th>STATUSU DƏYİŞ (1 KLİK)</th>
+                            <th>ƏMƏLİYYAT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="requestsBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span>Ümumi müraciət sayı: <strong id="footerTotalCount">0</strong></span>
+                <span>ServiceDesk Management System</span>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <span>© 2026 ServiceDesk. Bütün hüquqlar qorunur.</span>
+            <span>JavaScript OOP &amp; localStorage canlı demo versiyası.</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- DETALLI BAXIŞ PƏNCƏRƏSİ (MODAL) -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span class="status-badge" id="modalStatus">Status</span>
+            <button type="button" class="modal-close" id="closeModal">✕</button>
+        </div>
+        <h3 id="modalSubject">Mövzu</h3>
+        <div class="modal-meta">
+            <span id="modalName">İstifadəçi</span> • <span id="modalDate">Tarix</span>
+        </div>
+        <div class="modal-body" id="modalDescription">
+            Təsvir mətni
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-gradient-primary" id="closeModalBtn">Bağla</button>
+        </div>
+    </div>
+</div>
+
+<!-- SİLMƏ TƏSDİQ MODALI -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span class="status-badge new">Təsdiq tələb olunur</span>
+            <button type="button" class="modal-close" id="closeDeleteModal">✕</button>
+        </div>
+        <h3>Müraciəti silmək istəyirsiniz?</h3>
+        <div class="modal-meta" id="deleteMeta">Bu əməliyyat geri qaytarıla bilməz.</div>
+        <div class="modal-footer">
+            <button type="button" class="btn-soft-gray" id="cancelDeleteBtn">Ləğv et</button>
+            <button type="button" class="btn-danger" id="confirmDeleteBtn">Bəli, sil</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ServiceRequest.php sinfinin müasir JavaScript OOP ekvivalenti
+class ServiceRequest {
+    #name;
+    #subject;
+    #description;
+    #status;
+    #createdAt;
+
+    constructor(name, subject, description, status = "Yeni", createdAt = null) {
+        this.#name = String(name).trim();
+        this.#subject = String(subject).trim();
+        this.#description = String(description).trim();
+
+        const allowed = ["Yeni", "İcradadır", "Tamamlandı"];
+        this.#status = allowed.includes(status) ? status : "Yeni";
+        this.#createdAt = createdAt ?? ServiceRequest.formatDate(new Date());
+    }
+
+    static formatDate(date) {
+        const pad = (n) => String(n).padStart(2, "0");
+        return (
+            pad(date.getDate()) + "." +
+            pad(date.getMonth() + 1) + "." +
+            date.getFullYear() + " " +
+            pad(date.getHours()) + ":" +
+            pad(date.getMinutes())
+        );
+    }
+
+    getName() {
+        return this.#name;
+    }
+
+    getSubject() {
+        return this.#subject;
+    }
+
+    getDescription() {
+        return this.#description;
+    }
+
+    getStatus() {
+        return this.#status;
+    }
+
+    getCreatedAt() {
+        return this.#createdAt;
+    }
+
+    setStatus(status) {
+        const allowedStatuses = ["Yeni", "İcradadır", "Tamamlandı"];
+        if (allowedStatuses.includes(status)) {
+            this.#status = status;
+        }
+    }
+
+    toArray() {
+        return {
+            name: this.#name,
+            subject: this.#subject,
+            description: this.#description,
+            status: this.#status,
+            createdAt: this.#createdAt
+        };
+    }
+}
+
+const STORAGE_KEY = "servicedesk_requests_v1";
+
+function getDefaultRequests() {
+    return [
+        new ServiceRequest(
+            "Aysel Kərimova",
+            "İnternet və şəbəkə problemi",
+            "2-ci mərtəbədəki 204 nömrəli laboratoriyada Wi-Fi bağlantısı tez-tez kəsilir və lokal serverə çıxış gecikir. Xahiş edirəm şəbəkə marşrutlayıcısını yoxlayasınız.",
+            "Yeni",
+            "15.12.2026 09:40"
+        ).toArray(),
+        new ServiceRequest(
+            "Rəşad Əliyev",
+            "Proqram təminatı xətası",
+            "Dərs kompüterlərində VS Code PHP Intelephense əlavəsi işə düşərkən yaddaş xətası verir və layihə fayllarını indeksləmir.",
+            "İcradadır",
+            "15.12.2026 10:15"
+        ).toArray(),
+        new ServiceRequest(
+            "Ləman Hüseynova",
+            "Avadanlıq və printer dəstəyi",
+            "Müəllimlər otağındakı HP LaserJet şəbəkə printeri çap növbəsini qəbul edir, lakin sənədləri çap etmir (kağız sensoru xətası görünür).",
+            "Tamamlandı",
+            "14.12.2026 16:20"
+        ).toArray()
+    ];
+}
+
+function safe(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function loadRequests() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            const defaults = getDefaultRequests();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+            return defaults;
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : getDefaultRequests();
+    } catch (e) {
+        return getDefaultRequests();
+    }
+}
+
+function saveRequests(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+let requests = loadRequests();
+let currentFilter = "all";
+let pendingDeleteIndex = null;
+let alertTimer = null;
+
+function showMessage(text, type = "success") {
+    const alertBox = document.getElementById("alertBox");
+    const alertBadge = document.getElementById("alertBadge");
+    const alertText = document.getElementById("alertText");
+
+    alertBox.className = "alert visible " + type;
+    alertBadge.innerText = type === "success" ? "✓" : "!";
+    alertText.innerText = text;
+
+    if (alertTimer) clearTimeout(alertTimer);
+    alertTimer = setTimeout(() => {
+        alertBox.classList.remove("visible");
+    }, 4000);
+}
+
+function updateStats() {
+    const total = requests.length;
+    let newCount = 0;
+    let progressCount = 0;
+    let completedCount = 0;
+
+    requests.forEach((data) => {
+        if (data.status === "Yeni") newCount++;
+        else if (data.status === "İcradadır") progressCount++;
+        else if (data.status === "Tamamlandı") completedCount++;
+    });
+
+    document.getElementById("statTotal").innerText = total;
+    document.getElementById("statNew").innerText = newCount;
+    document.getElementById("statProgress").innerText = progressCount;
+    document.getElementById("statCompleted").innerText = completedCount;
+    document.getElementById("sidebarTotalBadge").innerText = total;
+    document.getElementById("footerTotalCount").innerText = total;
+}
+
+function renderTable() {
+    updateStats();
+    const tbody = document.getElementById("requestsBody");
+    const searchValue = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if (requests.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <strong>Hələ müraciət yoxdur</strong>
+                    <p>İlk müraciəti yaratmaq üçün yuxarıdakı formanı doldurun.</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    const rowsHtml = [];
+
+    requests.forEach((data, index) => {
+        const request = new ServiceRequest(
+            data.name,
+            data.subject,
+            data.description,
+            data.status,
+            data.createdAt || null
+        );
+
+        const currentStatus = request.getStatus();
+        const matchesStatus = currentFilter === "all" || currentStatus === currentFilter;
+        const searchable = (
+            request.getName() + " " +
+            request.getSubject() + " " +
+            request.getDescription() + " " +
+            currentStatus + " " +
+            request.getCreatedAt()
+        ).toLowerCase();
+        const matchesSearch = searchable.includes(searchValue);
+
+        if (!matchesStatus || !matchesSearch) return;
+
+        let statusClass = "new";
+        if (currentStatus === "İcradadır") statusClass = "progress";
+        else if (currentStatus === "Tamamlandı") statusClass = "completed";
+
+        const initial = request.getName().charAt(0).toUpperCase() || "İ";
+
+        rowsHtml.push(`
+            <tr class="request-row" data-status="${safe(currentStatus)}">
+                <td>
+                    <div class="user-cell">
+                        <div class="user-avatar">${safe(initial)}</div>
+                        <div>
+                            <strong>${safe(request.getName())}</strong>
+                            <span class="time-text">${safe(request.getCreatedAt())}</span>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <strong class="subject-text">${safe(request.getSubject())}</strong>
+                    <span class="description-text">${safe(request.getDescription())}</span>
+                </td>
+                <td>
+                    <span class="status-badge ${statusClass}">${safe(currentStatus)}</span>
+                </td>
+                <td>
+                    <div class="status-btn-group">
+                        <button type="button" class="st-btn st-new ${currentStatus === "Yeni" ? "active" : ""}" onclick="changeStatus(${index}, 'Yeni')" title="Yeni olaraq işarələ">◷ Yeni</button>
+                        <button type="button" class="st-btn st-progress ${currentStatus === "İcradadır" ? "active" : ""}" onclick="changeStatus(${index}, 'İcradadır')" title="İcraya götür">↻ İcrada</button>
+                        <button type="button" class="st-btn st-done ${currentStatus === "Tamamlandı" ? "active" : ""}" onclick="changeStatus(${index}, 'Tamamlandı')" title="Tamamlandı kimi bağla">✓ Bitdi</button>
+                    </div>
+                </td>
+                <td>
+                    <div class="row-actions">
+                        <button type="button" class="action-btn btn-view" onclick="openDetailModal(${index})">👁 Bax</button>
+                        <button type="button" class="action-btn btn-delete" onclick="askDelete(${index})" title="Sil">✕</button>
+                    </div>
+                </td>
+            </tr>
+        `);
+    });
+
+    if (rowsHtml.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <strong>Axtarış və ya filtrə uyğun müraciət tapılmadı</strong>
+                    <p>Filtrləri sıfırlayın və ya başqa açar söz yoxlayın.</p>
+                </td>
+            </tr>
+        `;
+    } else {
+        tbody.innerHTML = rowsHtml.join("");
+    }
+}
+
+window.changeStatus = function(index, newStatus) {
+    const data = requests[index];
+    if (!data) {
+        showMessage("Müraciət tapılmadı.", "error");
+        return;
+    }
+    const request = new ServiceRequest(
+        data.name,
+        data.subject,
+        data.description,
+        data.status,
+        data.createdAt || null
+    );
+    request.setStatus(newStatus);
+    requests[index] = request.toArray();
+    saveRequests(requests);
+    renderTable();
+    showMessage('Status "' + newStatus + '" olaraq yeniləndi!', "success");
+};
+
+window.openDetailModal = function(index) {
+    const data = requests[index];
+    if (!data) return;
+
+    document.getElementById("modalSubject").innerText = data.subject;
+    document.getElementById("modalName").innerText = "👤 " + data.name;
+    document.getElementById("modalDate").innerText = "🕒 " + data.createdAt;
+    document.getElementById("modalDescription").innerText = data.description;
+
+    const badge = document.getElementById("modalStatus");
+    badge.innerText = data.status;
+    badge.className = "status-badge " + (
+        data.status === "Yeni" ? "new" :
+        data.status === "İcradadır" ? "progress" : "completed"
+    );
+
+    document.getElementById("detailModal").classList.add("open");
+};
+
+window.askDelete = function(index) {
+    const data = requests[index];
+    if (!data) return;
+    pendingDeleteIndex = index;
+    document.getElementById("deleteMeta").innerText =
+        data.name + " — " + data.subject;
+    document.getElementById("deleteModal").classList.add("open");
+};
+
+document.getElementById("requestForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (name !== "" && subject !== "" && description !== "") {
+        const request = new ServiceRequest(name, subject, description);
+        requests.unshift(request.toArray());
+        saveRequests(requests);
+        this.reset();
+        renderTable();
+        showMessage("Yeni müraciət uğurla yaradıldı!", "success");
+    } else {
+        showMessage("Zəhmət olmasa bütün xanaları doldurun.", "error");
+    }
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+    btn.addEventListener("click", function() {
+        currentFilter = this.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+            b.classList.remove("active", "active-filter");
+        });
+        document.querySelectorAll('[data-filter="' + currentFilter + '"]').forEach((b) => {
+            b.classList.add(b.classList.contains("stat-card") ? "active-filter" : "active");
+        });
+        renderTable();
+        if (this.classList.contains("stat-card")) {
+            document.getElementById("requests").scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input", renderTable);
+
+document.querySelectorAll(".tag-btn").forEach((tag) => {
+    tag.addEventListener("click", function() {
+        const subjectInput = document.getElementById("subject");
+        subjectInput.value = this.getAttribute("data-subject");
+        subjectInput.focus();
+    });
+});
+
+function hideDetailModal() {
+    document.getElementById("detailModal").classList.remove("open");
+}
+
+function hideDeleteModal() {
+    pendingDeleteIndex = null;
+    document.getElementById("deleteModal").classList.remove("open");
+}
+
+document.getElementById("closeModal").addEventListener("click", hideDetailModal);
+document.getElementById("closeModalBtn").addEventListener("click", hideDetailModal);
+document.getElementById("detailModal").addEventListener("click", (e) => {
+    if (e.target.id === "detailModal") hideDetailModal();
+});
+
+document.getElementById("closeDeleteModal").addEventListener("click", hideDeleteModal);
+document.getElementById("cancelDeleteBtn").addEventListener("click", hideDeleteModal);
+document.getElementById("deleteModal").addEventListener("click", (e) => {
+    if (e.target.id === "deleteModal") hideDeleteModal();
+});
+
+document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+    if (pendingDeleteIndex !== null && requests[pendingDeleteIndex]) {
+        requests.splice(pendingDeleteIndex, 1);
+        saveRequests(requests);
+        renderTable();
+        showMessage("Müraciət sistemdən silindi.", "error");
+    }
+    hideDeleteModal();
+});
+
+document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    requests = getDefaultRequests();
+    saveRequests(requests);
+    currentFilter = "all";
+    document.getElementById("searchInput").value = "";
+    renderTable();
+    showMessage("Nümunə müraciətlər bərpa olundu!", "success");
+});
+
+document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", function() {
+        document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+        this.classList.add("active");
+    });
+});
+
+renderTable();
+</script>
+
+</body>
+</html>
